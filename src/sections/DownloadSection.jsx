@@ -4,7 +4,7 @@ import { Download, Info, Smartphone } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import { APP_CONFIG } from '../config.js';
 
-export default function DownloadSection({ onDownload, onPlayStore }) {
+export default function DownloadSection({ onPlayStore }) {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -125,16 +125,16 @@ export default function DownloadSection({ onDownload, onPlayStore }) {
             marginTop: 32,
           }}
         >
-          <motion.button
-            type="button"
+          <motion.a
+            href={APP_CONFIG.apkUrl}
+            download
             className="btn btn-primary btn-lg"
-            onClick={onDownload}
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.96 }}
           >
             <Download size={18} strokeWidth={2.4} />
             Download Android APK
-          </motion.button>
+          </motion.a>
           <motion.button
             type="button"
             className="btn btn-secondary btn-lg"

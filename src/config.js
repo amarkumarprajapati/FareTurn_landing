@@ -5,9 +5,9 @@ export const APP_CONFIG = {
   farePerRide: 20,
   version: '1.0.1',
   build: 2,
-  size: '53.8 MiB',
+  size: '53.6 MiB',
   platform: 'Android preview',
-  apkUrl: '',
+  apkUrl: `${import.meta.env.BASE_URL}FareTurn-1.0.1.apk`,
   playStoreUrl: '',
 };
 
@@ -15,7 +15,7 @@ export const NAV_LINKS = [
   { label: 'How it works', href: '#how-it-works' },
   { label: 'App preview', href: '#app-preview' },
   { label: 'Help', href: '#help' },
-  { label: 'Download', href: '#download' },
+  { label: 'Download', href: APP_CONFIG.apkUrl, download: true },
 ];
 
 export const FEATURES = [

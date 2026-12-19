@@ -26,19 +26,6 @@ export default function App() {
 
   const showToast = (title, body) => setToast({ title, body });
 
-  const handleDownload = () => {
-    if (APP_CONFIG.apkUrl) {
-      window.location.href = APP_CONFIG.apkUrl;
-      return;
-    }
-    const el = document.getElementById('download');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showToast(
-      `FareTurn v${APP_CONFIG.version} (Build ${APP_CONFIG.build})`,
-      'Set APP_CONFIG.apkUrl in src/config.js to connect your live APK download file.'
-    );
-  };
-
   const handlePlayStore = () => {
     if (APP_CONFIG.playStoreUrl) {
       window.open(APP_CONFIG.playStoreUrl, '_blank', 'noopener,noreferrer');
@@ -53,16 +40,16 @@ export default function App() {
   return (
     <div id="top" style={{ minHeight: '100vh', background: 'var(--bg)', position: 'relative' }}>
       <ScrollProgress />
-      <Navbar onDownload={handleDownload} />
+      <Navbar />
 
       <main>
-        <HeroSection onDownload={handleDownload} onPlayStore={handlePlayStore} />
+        <HeroSection onPlayStore={handlePlayStore} />
         <RouteMarquee />
         <FeaturesSection />
         <AppleShowcaseSection />
         <AppScreenshotsSection />
         <HowItWorksSection />
-        <DownloadSection onDownload={handleDownload} onPlayStore={handlePlayStore} />
+        <DownloadSection onPlayStore={handlePlayStore} />
         <HelpFeedbackSection onOpenHelp={() => setHelpOpen(true)} />
       </main>
 

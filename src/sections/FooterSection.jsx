@@ -16,7 +16,7 @@ const FOOTER_GROUPS = [
   {
     title: 'App',
     links: [
-      { label: 'Download APK', href: '#download' },
+      { label: 'Download APK', href: APP_CONFIG.apkUrl, download: true },
       { label: 'Google Play', href: '#download' },
       { label: `Preview v${APP_CONFIG.version}`, href: '#download' },
     ],
@@ -91,7 +91,7 @@ export default function FooterSection() {
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="footer-link">
+                      <a href={link.href} download={link.download} className="footer-link">
                         {link.label}
                       </a>
                     </li>

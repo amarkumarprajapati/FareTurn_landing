@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import Logo from './Logo.jsx';
-import { NAV_LINKS } from '../config.js';
+import { APP_CONFIG, NAV_LINKS } from '../config.js';
 
-export default function Navbar({ onDownload }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState(null);
@@ -51,6 +51,7 @@ export default function Navbar({ onDownload }) {
               <a
                 key={item.href}
                 href={item.href}
+                download={item.download}
                 className="nav__link"
                 onMouseEnter={() => setHoveredHref(item.href)}
                 style={{ position: 'relative' }}
@@ -74,16 +75,16 @@ export default function Navbar({ onDownload }) {
           </nav>
 
           <div className="nav__actions">
-            <motion.button
-              type="button"
+            <motion.a
+              href={APP_CONFIG.apkUrl}
+              download
               className="btn btn-primary btn-sm"
-              onClick={onDownload}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.95 }}
             >
               <Download size={15} strokeWidth={2.4} />
               Download APK
-            </motion.button>
+            </motion.a>
           </div>
 
           <button
@@ -122,6 +123,7 @@ export default function Navbar({ onDownload }) {
               <motion.a
                 key={item.href}
                 href={item.href}
+                download={item.download}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.05 }}
@@ -137,18 +139,16 @@ export default function Navbar({ onDownload }) {
                 {item.label}
               </motion.a>
             ))}
-            <button
-              type="button"
+            <a
+              href={APP_CONFIG.apkUrl}
+              download
               className="btn btn-primary btn-lg"
               style={{ marginTop: 24, width: '100%' }}
-              onClick={() => {
-                setMenuOpen(false);
-                onDownload();
-              }}
+              onClick={() => setMenuOpen(false)}
             >
               <Download size={18} strokeWidth={2.4} />
               Download Android APK
-            </button>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
