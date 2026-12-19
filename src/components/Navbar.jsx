@@ -77,7 +77,7 @@ export default function Navbar() {
           <div className="nav__actions">
             <motion.a
               href={APP_CONFIG.apkUrl}
-              download
+              download={APP_CONFIG.apkFilename}
               className="btn btn-primary btn-sm"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.95 }}
@@ -141,7 +141,7 @@ export default function Navbar() {
             ))}
             <a
               href={APP_CONFIG.apkUrl}
-              download
+              download={APP_CONFIG.apkFilename}
               className="btn btn-primary btn-lg"
               style={{ marginTop: 24, width: '100%' }}
               onClick={() => setMenuOpen(false)}

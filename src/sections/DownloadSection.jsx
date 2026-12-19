@@ -127,7 +127,7 @@ export default function DownloadSection({ onPlayStore }) {
         >
           <motion.a
             href={APP_CONFIG.apkUrl}
-            download
+            download={APP_CONFIG.apkFilename}
             className="btn btn-primary btn-lg"
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.96 }}

@@ -1,3 +1,5 @@
+const apkFilename = 'FareTurn-1.0.1.apk';
+
 export const APP_CONFIG = {
   name: 'FareTurn',
   domain: 'fareturn.online',
@@ -7,7 +9,8 @@ export const APP_CONFIG = {
   build: 2,
   size: '53.6 MiB',
   platform: 'Android preview',
-  apkUrl: `${import.meta.env.BASE_URL}FareTurn-1.0.1.apk`,
+  apkFilename,
+  apkUrl: `${import.meta.env.BASE_URL}${apkFilename}`,
   playStoreUrl: '',
 };
 
@@ -15,7 +18,7 @@ export const NAV_LINKS = [
   { label: 'How it works', href: '#how-it-works' },
   { label: 'App preview', href: '#app-preview' },
   { label: 'Help', href: '#help' },
-  { label: 'Download', href: APP_CONFIG.apkUrl, download: true },
+  { label: 'Download', href: APP_CONFIG.apkUrl, download: APP_CONFIG.apkFilename },
 ];
 
 export const FEATURES = [

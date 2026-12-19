@@ -16,7 +16,7 @@ const FOOTER_GROUPS = [
   {
     title: 'App',
     links: [
-      { label: 'Download APK', href: APP_CONFIG.apkUrl, download: true },
+      { label: 'Download APK', href: APP_CONFIG.apkUrl, download: APP_CONFIG.apkFilename },
       { label: 'Google Play', href: '#download' },
       { label: `Preview v${APP_CONFIG.version}`, href: '#download' },
     ],
